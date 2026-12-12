@@ -1,0 +1,57 @@
+{
+  "generated_utc": "2026-12-12T19:13:42+00:00",
+  "repo_commit": "1179fff",
+  "llama_cpp_commit": "d2640767401fd480bd939b18209b460b57a648a4",
+  "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "machine": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "logical_cpus": 16
+  },
+  "settings": {
+    "threads": 4,
+    "n_gpu_layers": 99,
+    "data_dir": "data/processed",
+    "results_dir": "results/gpu_smoke",
+    "server_ctx": 2048,
+    "latency_prompts": 30,
+    "latency_max_tokens": 64,
+    "quality_max_tokens": 96,
+    "quality_limit": null,
+    "ppl_ctx": 512,
+    "judge_gguf": "models/judge/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+    "judge_name": "Phi-4-mini-instruct Q4_K_M (bartowski GGUF @7ff82c2)",
+    "judge_limit": 60,
+    "judge_max_tokens": 16
+  },
+  "variants": [
+    {
+      "name": "base-F16",
+      "gguf": "models/gguf/base-F16.gguf",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "finetuned": false,
+      "quant": "F16"
+    },
+    {
+      "name": "ft-F16",
+      "gguf": "models/gguf/ft-F16.gguf",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "finetuned": true,
+      "quant": "F16"
+    },
+    {
+      "name": "ft-Q8_0",
+      "gguf": "models/gguf/ft-Q8_0.gguf",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "finetuned": true,
+      "quant": "Q8_0"
+    },
+    {
+      "name": "ft-Q4_K_M",
+      "gguf": "models/gguf/ft-Q4_K_M.gguf",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "finetuned": true,
+      "quant": "Q4_K_M"
+    }
+  ]
+}

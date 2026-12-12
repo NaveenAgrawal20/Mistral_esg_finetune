@@ -1,0 +1,5 @@
+variant,base_model,finetuned,quant,file_mb,backend,threads,n_gpu_layers,pp512_tps,tg128_tps,latency_p50_ms,latency_p95_ms,latency_n,ppl,ppl_err,exact_match,rouge_l,unparseable_rate,judge_mean,judge_n,n_test,peak_rss_mb
+base-F16,Qwen/Qwen2.5-0.5B-Instruct,False,F16,948.1016,CUDA,4,99,7797.9153,129.7414,601.9354,628.0871,30,6.7817,0.1898,0.2424,0.0444,0.0,1.8,60,165,1310.0039
+ft-F16,Qwen/Qwen2.5-0.5B-Instruct,True,F16,948.1015,CUDA,4,99,9856.4763,97.7114,621.1054,651.4974,30,6.833,0.1916,0.5636,0.651,0.0,3.6667,60,165,1309.6797
+ft-Q8_0,Qwen/Qwen2.5-0.5B-Instruct,True,Q8_0,506.4658,CUDA,4,99,12976.7811,244.8884,382.6041,506.8129,30,6.8438,0.192,0.5697,0.654,0.0,3.6667,60,165,867.9336
+ft-Q4_K_M,Qwen/Qwen2.5-0.5B-Instruct,True,Q4_K_M,379.3789,CUDA,4,99,12441.893,279.9789,379.1941,429.5539,30,6.9849,0.1963,0.5697,0.653,0.0,3.5,60,165,877.0078

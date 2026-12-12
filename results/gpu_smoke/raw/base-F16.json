@@ -1,0 +1,38 @@
+{
+  "llama_bench": {
+    "pp_tps": 7797.915291,
+    "pp_tps_std": 6555.465039,
+    "backend": "CUDA",
+    "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "threads": 4,
+    "n_gpu_layers": 99,
+    "tg_tps": 129.741433,
+    "tg_tps_std": 0.136304,
+    "stage_seconds": 25.4
+  },
+  "perplexity": {
+    "ppl": 6.7817,
+    "ppl_err": 0.18984,
+    "ppl_ctx": 512,
+    "stage_seconds": 20.6
+  },
+  "served": {
+    "latency_p50_ms": 601.9353634992513,
+    "latency_p95_ms": 628.0870694496116,
+    "latency_n": 30,
+    "latency_max_tokens": 64,
+    "peak_rss_mb": 1310.00390625,
+    "n_test": 165,
+    "exact_match": 0.24242424242424243,
+    "rouge_l": 0.04443949640177864,
+    "unparseable_rate": 0.0,
+    "stage_seconds": 30.8
+  },
+  "judge": {
+    "judge_mean": 1.8,
+    "judge_n": 60,
+    "judge_failures": 0,
+    "judge_model": "Phi-4-mini-instruct Q4_K_M (bartowski GGUF @7ff82c2)"
+  }
+}

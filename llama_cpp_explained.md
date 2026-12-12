@@ -21,6 +21,9 @@ This uses the llama.cpp you built in step 1. The tools involved:
 
     mkdir -p models/gguf
 
+    # base (optional: Benchmark)
+    /home/naveen/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+
     uv run --extra gpu python third_party/llama.cpp/convert_hf_to_gguf.py outputs/qwen05b-esg-lora-smoke/merged --outtype f16 --outfile models/gguf/ft-F16.gguf
 
     third_party/llama.cpp/build/bin/llama-quantize models/gguf/ft-F16.gguf models/gguf/ft-Q8_0.gguf Q8_0

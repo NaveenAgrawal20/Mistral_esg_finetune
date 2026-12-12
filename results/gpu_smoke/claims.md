@@ -1,0 +1,4 @@
+- **Q8_0 vs F16** (fine-tuned Qwen/Qwen2.5-0.5B-Instruct, CPU): p50 latency cut by 38.4% (621 -> 383 ms), generation +150.6% tok/s, file size -46.6%, val perplexity +0.011 (+0.16%; F16 PPL 6.833 +/- 0.192); exact match 57.0% vs 56.4% (+0.6 pp), paired McNemar p=1 on 165 questions (not significant at 0.05).
+- **Q4_K_M vs F16** (fine-tuned Qwen/Qwen2.5-0.5B-Instruct, CPU): p50 latency cut by 38.9% (621 -> 379 ms), generation +186.5% tok/s, file size -60.0%, val perplexity +0.152 (+2.22%; F16 PPL 6.833 +/- 0.192); exact match 57.0% vs 56.4% (+0.6 pp), paired McNemar p=1 on 165 questions (not significant at 0.05).
+- **LoRA fine-tune vs base** (both F16): exact match 56.4% vs 24.2% (+32.1 pp), paired McNemar p=1.55e-10 on 165 questions (significant at 0.05); 95% Wilson CI fine-tuned [48.7%, 63.7%] vs base [18.3%, 31.3%]. Val perplexity 6.782 -> 6.833.
+- **LLM-as-judge** (1-5, 60 answers each): fine-tuned F16 3.67 vs base 1.80.
