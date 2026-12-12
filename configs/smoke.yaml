@@ -1,0 +1,26 @@
+run_name: qwen05b-esg-lora-smoke
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775   # from HF "Files and versions" → History
+  merge_system_into_user: false  # Mistral systemprompt not supported, merge into user, set this val to true
+  quantization: null          # plain LoRA, no 4-bit
+  # quantization: {load_in_4bit: true, quant_type: nf4, double_quant: true, compute_dtype: bfloat16} #means QLoRA.
+  precision: bf16
+lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: all-linear}
+data: {dir: data/processed, max_train_examples: null, max_eval_examples: 48}
+train:
+  max_seq_length: 512
+  epochs: 1
+  max_steps: 60
+  per_device_batch_size: 4
+  grad_accum: 2
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  eval_steps: 30
+  logging_steps: 5
+  seed: 42
+  gradient_checkpointing: false
+output_dir: outputs/qwen05b-esg-lora-smoke
+mlflow: {tracking_uri: sqlite:///mlflow.db, experiment: esg-llamacpp}
